@@ -1,0 +1,7 @@
+{
+  // Le dossier android est construit par Flutter, pas par les extensions Java.
+  "java.import.gradle.enabled": false,
+  "java.import.maven.enabled": false,
+  "java.import.exclusions": ["**/android/**", "**/build/**"],
+  "gradle.autoDetect": "off"
+}
