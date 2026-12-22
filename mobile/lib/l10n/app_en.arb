@@ -1,5 +1,8 @@
 {
   "@@locale": "en",
+    "apparence": "Appearance",
+  "modeClair": "Light",
+  "modeSombre": "Dark",
   "accueilQuestion": "Which product are we verifying today?",
   "scanner": "Scan a product",
   "derniersScans": "Recent scans",

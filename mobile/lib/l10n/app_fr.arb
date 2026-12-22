@@ -1,5 +1,8 @@
 {
   "@@locale": "fr",
+     "apparence": "Apparence",
+  "modeClair": "Clair",
+  "modeSombre": "Sombre",
   "accueilQuestion": "Quel produit vérifions-nous aujourd'hui ?",
   "scanner": "Scanner un produit",
   "derniersScans": "Derniers scans",

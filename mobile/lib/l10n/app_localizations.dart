@@ -95,6 +95,24 @@ abstract class AppLocalizations {
     Locale('fr'),
   ];
 
+  /// No description provided for @apparence.
+  ///
+  /// In fr, this message translates to:
+  /// **'Apparence'**
+  String get apparence;
+
+  /// No description provided for @modeClair.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get modeClair;
+
+  /// No description provided for @modeSombre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get modeSombre;
+
   /// No description provided for @accueilQuestion.
   ///
   /// In fr, this message translates to:

@@ -147,7 +147,7 @@ class _ProductScreenState extends State<ProductScreen> {
                   Expanded(
                     child: Text(
                       t.parcours,
-                      style: titre(taille: 22, couleur: AppColors.navy),
+                      style: titre(taille: 22, couleur: couleurTexte(context)),
                     ),
                   ),
                   Label(
@@ -191,14 +191,14 @@ class _ProductScreenState extends State<ProductScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: couleurBloc(context),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
                   children: [
                     for (var i = 0; i < p.etapes.length; i++) ...[
                       if (i > 0)
-                        const Divider(height: 1, color: AppColors.line),
+                        Divider(height: 1, color: couleurLigne(context)),
                       StepTile(etape: p.etapes[i], numero: i + 1),
                     ],
                   ],
@@ -232,7 +232,7 @@ class _ProductScreenState extends State<ProductScreen> {
                       Uri.parse(p.site),
                       mode: LaunchMode.externalApplication,
                     ),
-                    icon: const Icon(Icons.public, color: AppColors.navy),
+                    icon: Icon(Icons.public, color: couleurTexte(context)),
                   ),
                 if (p.telephone.isNotEmpty)
                   IconButton(
@@ -240,7 +240,7 @@ class _ProductScreenState extends State<ProductScreen> {
                     // Intent implicite : ouvre le composeur de numéro
                     onPressed: () =>
                         launchUrl(Uri(scheme: 'tel', path: p.telephone)),
-                    icon: const Icon(Icons.call, color: AppColors.navy),
+                    icon: Icon(Icons.call, color: couleurTexte(context)),
                   ),
               ],
             ),

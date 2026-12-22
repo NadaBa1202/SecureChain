@@ -96,7 +96,7 @@ class _AskScreenState extends State<AskScreen> {
                                   q,
                                   style: const TextStyle(fontSize: 13),
                                 ),
-                                backgroundColor: Colors.white,
+                                backgroundColor: couleurBloc(context),
                                 onPressed: () => _envoyer(q),
                               ),
                             )

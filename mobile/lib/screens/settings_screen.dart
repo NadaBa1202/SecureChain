@@ -48,6 +48,21 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
         ),
+        // Clair ou sombre, retenu comme la langue (SharedPreferences)
+        SectionCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Label(t.apparence),
+              const SizedBox(height: 10),
+              Choix(
+                options: [t.modeClair, t.modeSombre],
+                choisi: estSombre(context) ? 1 : 0,
+                onChoix: (i) => changerMode(i == 1),
+              ),
+            ],
+          ),
+        ),
         SectionCard(
           child: Row(
             children: [
@@ -99,7 +114,7 @@ class SettingsScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              const Divider(color: AppColors.line, height: 24),
+              Divider(color: couleurLigne(context), height: 24),
               Row(
                 children: [
                   Expanded(child: Text(t.reseau)),

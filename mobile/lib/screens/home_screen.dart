@@ -109,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 t.derniersScans,
                                 style: titre(
                                   taille: 22,
-                                  couleur: AppColors.navy,
+                                  couleur: couleurTexte(context),
                                 ),
                               ),
                             ),
@@ -140,11 +140,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                 labelPadding: const EdgeInsets.symmetric(
                                   horizontal: 2,
                                 ),
-                                selectedColor: AppColors.navy,
+                                selectedColor: couleurChoisie(context),
                                 labelStyle: TextStyle(
                                   color: _filtre == i
                                       ? Colors.white
-                                      : AppColors.navy,
+                                      : couleurTexte(context),
                                   fontSize: 11,
                                 ),
                                 onSelected: (_) => setState(() => _filtre = i),

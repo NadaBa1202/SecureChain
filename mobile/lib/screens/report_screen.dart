@@ -89,7 +89,7 @@ class _ReportScreenState extends State<ReportScreen> {
                   children: [
                     Text(
                       widget.produit.nom,
-                      style: titre(taille: 24, couleur: AppColors.navy),
+                      style: titre(taille: 24, couleur: couleurTexte(context)),
                     ),
                     const SizedBox(height: 8),
                     StatusBadge(statut: widget.produit.statut, incline: true),

@@ -10,6 +10,15 @@ class AppLocalizationsFr extends AppLocalizations {
   AppLocalizationsFr([String locale = 'fr']) : super(locale);
 
   @override
+  String get apparence => 'Apparence';
+
+  @override
+  String get modeClair => 'Clair';
+
+  @override
+  String get modeSombre => 'Sombre';
+
+  @override
   String get accueilQuestion => 'Quel produit vérifions-nous aujourd\'hui ?';
 
   @override

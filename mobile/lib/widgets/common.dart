@@ -109,7 +109,7 @@ class SectionCard extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.cream,
+        color: couleurCarte(context), // crème, ou foncé en mode sombre
         borderRadius: BorderRadius.circular(18),
         boxShadow: const [
           BoxShadow(
@@ -207,7 +207,7 @@ String libelleStatut(AppLocalizations t, String statut) {
   };
 }
 
-// Les 3 messages d'anomalie du serveur.
+// Les 3 messages d'anomalie du serveur (anomaly_rules.py de Nada).
 String libelleAnomalie(AppLocalizations t, String anomalie) {
   return switch (anomalie) {
     'A step is missing' => t.anomalieManquante,
@@ -298,7 +298,7 @@ class ScanTile extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     scan.nom.isEmpty ? scan.code : scan.nom,
-                    style: titre(taille: 19, couleur: AppColors.navy),
+                    style: titre(taille: 19, couleur: couleurTexte(context)),
                   ),
                 ],
               ),
@@ -342,16 +342,20 @@ class Choix extends StatelessWidget {
             child: Container(
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: i == choisi ? AppColors.navy : Colors.white,
+                color: i == choisi
+                    ? couleurChoisie(context)
+                    : couleurBloc(context),
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(
-                  color: i == choisi ? AppColors.navy : AppColors.line,
+                  color: i == choisi
+                      ? couleurChoisie(context)
+                      : couleurLigne(context),
                 ),
               ),
               child: Text(
                 options[i],
                 style: TextStyle(
-                  color: i == choisi ? Colors.white : AppColors.navy,
+                  color: i == choisi ? Colors.white : couleurTexte(context),
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -466,7 +470,7 @@ class BarreDuBas extends StatelessWidget {
     return ClipPath(
       clipper: VagueHaut(),
       child: Container(
-        color: AppColors.cream,
+        color: couleurCarte(context),
         padding: EdgeInsets.only(
           top: 16,
           bottom: MediaQuery.of(context).padding.bottom + 8,

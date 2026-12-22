@@ -13,18 +13,27 @@ class AppColors {
   static const navyDark = Color(0xFF101923); // boutons ronds du bandeau
   static const tile = Color(0xFFD9CBB2); // vignettes des produits
   static const line = Color(0xFFDCD3C3); // séparateurs
+
+  // Mode sombre : les mêmes teintes, en plus foncé
+  static const pageSombre = Color(0xFF121A23); // fond des écrans
+  static const carteSombre = Color(0xFF1F2B37); // cartes
+  static const blocSombre = Color(0xFF2A3846); // blocs et champs
+  static const ardoise = Color(0xFF3A4D60); // boutons
+  static const ligneSombre = Color(0xFF34434F); // séparateurs
 }
 
-// Le thème appliqué à toute l'application.
-ThemeData buildTheme() {
+// Le thème appliqué à toute l'application : clair, ou sombre si sombre = true.
+ThemeData buildTheme({bool sombre = false}) {
   final base = ThemeData(
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.navy,
-      primary: AppColors.navy,
+      brightness: sombre ? Brightness.dark : Brightness.light,
+      primary: sombre ? AppColors.cream : AppColors.navy,
+      onPrimary: sombre ? AppColors.navy : Colors.white,
       secondary: AppColors.terracotta,
-      surface: AppColors.cream,
+      surface: sombre ? AppColors.carteSombre : AppColors.cream,
     ),
-    scaffoldBackgroundColor: AppColors.page,
+    scaffoldBackgroundColor: sombre ? AppColors.pageSombre : AppColors.page,
   );
   return base.copyWith(
     textTheme: GoogleFonts.interTextTheme(base.textTheme),
@@ -34,7 +43,7 @@ ThemeData buildTheme() {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.navy,
+        backgroundColor: sombre ? AppColors.ardoise : AppColors.navy,
         foregroundColor: Colors.white,
         minimumSize: const Size(48, 50),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -42,13 +51,43 @@ ThemeData buildTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white,
+      fillColor: sombre ? AppColors.blocSombre : Colors.white,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(10),
         borderSide: BorderSide.none,
       ),
     ),
   );
+}
+
+// Les couleurs qui changent avec le mode. Theme.of(context) donne le thème actuel.
+bool estSombre(BuildContext context) {
+  return Theme.of(context).brightness == Brightness.dark;
+}
+
+// Fond des cartes : crème le jour, ardoise foncé la nuit.
+Color couleurCarte(BuildContext context) {
+  return estSombre(context) ? AppColors.carteSombre : AppColors.cream;
+}
+
+// Fond des blocs posés sur une carte : blanc le jour.
+Color couleurBloc(BuildContext context) {
+  return estSombre(context) ? AppColors.blocSombre : Colors.white;
+}
+
+// Texte principal sur une carte : bleu nuit le jour, crème la nuit.
+Color couleurTexte(BuildContext context) {
+  return estSombre(context) ? AppColors.cream : AppColors.navy;
+}
+
+// Traits de séparation : beige clair le jour, ardoise la nuit.
+Color couleurLigne(BuildContext context) {
+  return estSombre(context) ? AppColors.ligneSombre : AppColors.line;
+}
+
+// Élément choisi (bloc, filtre) : bleu nuit le jour, terracotta la nuit.
+Color couleurChoisie(BuildContext context) {
+  return estSombre(context) ? AppColors.terracotta : AppColors.navy;
 }
 
 // Les grands titres à empattements de la maquette.

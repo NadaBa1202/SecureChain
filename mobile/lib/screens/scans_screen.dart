@@ -78,7 +78,7 @@ class ScansScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const Divider(color: AppColors.line),
+                      Divider(color: couleurLigne(context)),
                       Text(
                         s.note.isEmpty
                             ? '${t.note} : —'
