@@ -7,7 +7,7 @@ from web3 import Web3
 CONTRACT_ADDRESS = "0x5FbDB2315678afecb367f032d93F642f64180aa3"
 ARTIFACT = (
     Path(__file__).resolve().parent.parent
-    / "Blockchain/artifacts/contracts/SecureChain.sol/SecureChain.json"
+    / "blockchain/artifacts/contracts/SecureChain.sol/SecureChain.json"
 )
 
 w3 = Web3(Web3.HTTPProvider("http://127.0.0.1:8545"))
@@ -58,7 +58,7 @@ if __name__ == "__main__":
     print("Connected:", w3.is_connected())
     if get_product("P001") is None:
         create_product("P001", "Huile d'olive", "Fabricant A", "Sfax")
-        add_step("P001", "fabricant", "Fabricant A", "Sfax", "2026-12-20")
-        add_step("P001", "fournisseur", "Fournisseur B", "Tunis", "2026-12-21")
+        add_step("P001", "manufacturer", "Fabricant A", "Sfax", "2026-12-20")
+        add_step("P001", "supplier", "Fournisseur B", "Tunis", "2026-12-21")
     print(json.dumps(get_product("P001"), indent=2, ensure_ascii=False))
     print("Unknown code:", get_product("XXX"))
