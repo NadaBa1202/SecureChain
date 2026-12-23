@@ -1,3 +1,4 @@
+from copy import deepcopy
 from datetime import date
 from app.domain.models import Product, Step
 
@@ -14,5 +15,18 @@ PRODUCTS = {
 }
 
 class FakeProductRepository:
+    """In-memory stand-in for the blockchain. Data is lost when the server restarts."""
+
+    def __init__(self):
+        self.products = deepcopy(PRODUCTS)
+
     async def get(self, code: str) -> Product | None:
-        return PRODUCTS.get(code)
+        return deepcopy(self.products.get(code))
+
+    async def add(self, product: Product) -> None:
+        if product.code in self.products:
+            raise ValueError(f"Product {product.code} already exists")
+        self.products[product.code] = deepcopy(product)
+
+    async def add_step(self, code: str, step: Step) -> None:
+        self.products[code].steps.append(deepcopy(step))
