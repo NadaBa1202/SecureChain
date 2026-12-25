@@ -7,11 +7,11 @@ PRODUCTS = {
         Step("manufacturer", "Atelier A", "Sfax", date(2026, 12, 1)),
         Step("supplier", "Depot B", "Sousse", date(2026, 12, 5)),
         Step("transporter", "Trans C", "Tunis", date(2026, 12, 3)),
-    ]),
+    ], manufacturer="Atelier A", origin="Sfax"),
     "P002": Product("P002", "Dattes", [
         Step("manufacturer", "Ferme D", "Douz", date(2026, 12, 1)),
         Step("supplier", "Depot E", "Gabes", date(2026, 12, 2)),
-    ]),
+    ], manufacturer="Ferme D", origin="Douz"),
 }
 
 class FakeProductRepository:

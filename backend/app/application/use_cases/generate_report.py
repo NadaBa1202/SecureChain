@@ -7,7 +7,15 @@ class GenerateReport:
         self.ai = ai
         self.renderer = renderer
 
-    async def execute(self, code: str, lang: str) -> bytes:
+    async def _summary(self, code: str, lang: str):
         product = await self.get_product.execute(code)
-        summary = await self.ai.write_report(product, lang)
+        return product, await self.ai.write_report(product, lang)
+
+    async def execute(self, code: str, lang: str) -> bytes:
+        product, summary = await self._summary(code, lang)
         return self.renderer.render(product, summary, lang)
+
+    async def text(self, code: str, lang: str) -> str:
+        """Same summary as the PDF, as plain text, for the app to show and to build its own PDF."""
+        _, summary = await self._summary(code, lang)
+        return summary.replace("**", "").strip()

@@ -1,3 +1,4 @@
+import os
 from fastapi import Depends, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from app.application.use_cases.add_step import AddStep
@@ -6,12 +7,19 @@ from app.application.use_cases.create_product import CreateProduct
 from app.application.use_cases.generate_report import GenerateReport
 from app.application.use_cases.get_product import GetProduct
 from app.infrastructure.auth import Actor, actor_from_token
+from app.infrastructure.blockchain_repository import BlockchainProductRepository
 from app.infrastructure.fake_repository import FakeProductRepository
 from app.infrastructure.ollama_assistant import OllamaAssistant
 from app.infrastructure.pdf_generator import PdfReportRenderer
 
-# One shared instance. Swap this line for the blockchain repository later.
-repository = FakeProductRepository()
+def make_repository():
+    # REPOSITORY=fake in .env: work without the blockchain (data lost on restart)
+    if os.getenv("REPOSITORY", "blockchain") == "fake":
+        return FakeProductRepository()
+    return BlockchainProductRepository()
+
+# One shared instance.
+repository = make_repository()
 
 def get_repository():
     return repository

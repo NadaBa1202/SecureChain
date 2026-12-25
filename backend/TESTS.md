@@ -2,7 +2,7 @@
 
 ## 1. Automatic tests (no Ollama needed)
     pytest -v
-Expected: 24 passed. A fake AI replaces Llama.
+Expected: 42 passed. A fake AI replaces Llama.
 
 ## 2. Manual tests (real Llama)
 Start Ollama and the server, then open http://127.0.0.1:8000/docs.

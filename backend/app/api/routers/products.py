@@ -3,7 +3,7 @@ from io import BytesIO
 import qrcode
 from fastapi import APIRouter, Depends, HTTPException, Response
 from app.api import dependencies as deps
-from app.api.schemas import Answer, Lang, NewProduct, NewStep, ProductOut, Question
+from app.api.schemas import Answer, Lang, NewProduct, NewStep, ProductOut, Question, ReportText
 from app.application.use_cases.get_product import ProductNotFound
 from app.domain.models import Product, Step
 from app.infrastructure.auth import Actor, manufacturer_contact
@@ -31,6 +31,10 @@ async def report(code: str, lang: Lang = "fr", use_case=Depends(deps.get_report_
     return Response(pdf, media_type="application/pdf",
                     headers={"Content-Disposition": 'attachment; filename="report.pdf"'})
 
+@router.get("/{code}/report/text", response_model=ReportText)
+async def report_text(code: str, lang: Lang = "fr", use_case=Depends(deps.get_report_use_case)):
+    return ReportText(text=await use_case.text(code, lang))
+
 @router.get("/{code}/qrcode")
 async def qr_code(code: str, use_case=Depends(deps.get_product_use_case)):
     await use_case.execute(code)  # no QR code for an unknown product
@@ -43,7 +47,8 @@ async def create_product(body: NewProduct, actor: Actor = Depends(deps.current_a
                          use_case=Depends(deps.get_create_use_case)):
     if actor.role != "manufacturer":
         raise HTTPException(403, "Only the manufacturer can create a product")
-    return to_out(await use_case.execute(body.name, actor.name, body.place, body.date))
+    return to_out(await use_case.execute(body.name, actor.name, body.place, body.date,
+                                         origin=body.origin, code=body.code))
 
 @router.post("/{code}/steps", response_model=ProductOut, status_code=201)
 async def add_step(code: str, body: NewStep, actor: Actor = Depends(deps.current_actor),
