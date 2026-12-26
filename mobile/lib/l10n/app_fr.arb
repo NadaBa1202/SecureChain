@@ -1,0 +1,143 @@
+{
+  "@@locale": "fr",
+     "apparence": "Apparence",
+  "modeClair": "Clair",
+  "modeSombre": "Sombre",
+  "accueilQuestion": "Quel produit vérifions-nous aujourd'hui ?",
+  "scanner": "Scanner un produit",
+  "derniersScans": "Derniers scans",
+  "aucunScan": "Aucun produit scanné pour l'instant.",
+  "espaceActeur": "Espace acteur",
+  "navAccueil": "Accueil",
+  "navScan": "Scan",
+  "navMesScans": "Mes scans",
+  "navReglages": "Réglages",
+  "scanTitre": "Scanner un QR produit",
+  "scanAide": "Pointez la caméra vers le QR code SecureChain pour voir son historique blockchain.",
+  "saisieManuelle": "Saisie manuelle",
+  "codeProduit": "Code du produit",
+  "verifier": "Vérifier le code",
+  "cameraErreur": "La caméra n'est pas disponible. Autorisez-la dans les réglages du téléphone, ou saisissez le code à la main.",
+  "statutAuthentique": "Authentique",
+  "statutSuspect": "Suspect",
+  "statutInconnu": "Inconnu",
+  "origine": "Origine",
+  "fabricant": "Fabricant",
+  "parcours": "Registre de la chaîne",
+  "anomaliesTitre": "Anomalies trouvées",
+  "inconnuTexte": "Ce code n'existe pas dans la blockchain. Méfiez-vous de ce produit.",
+  "erreurServeur": "Le serveur ne répond pas. Vérifiez la connexion puis réessayez.",
+  "reessayer": "Réessayer",
+  "contact": "Contact du fabricant",
+  "appeler": "Appeler",
+  "siteWeb": "Site web",
+  "poserQuestion": "Demander à l'IA",
+  "rapport": "Rapport PDF",
+  "roleFabricant": "Fabricant",
+  "roleFournisseur": "Fournisseur",
+  "roleTransporteur": "Transporteur",
+  "roleDistributeur": "Distributeur",
+  "iaTitre": "Assistant du registre",
+  "iaAide": "Réponses fondées uniquement sur les étapes enregistrées dans la blockchain.",
+  "q1": "Quelle est l'origine de ce produit ?",
+  "q2": "Son parcours présente-t-il des anomalies ?",
+  "q3": "Pouvez-vous résumer son historique ?",
+  "questionChamp": "Question sur l'origine, les dates ou les acteurs…",
+  "rapportTitre": "Rapport de traçabilité",
+  "rapportPret": "Le rapport PDF est enregistré sur le téléphone.",
+  "partager": "Partager le rapport",
+  "statut": "Statut",
+  "role": "Rôle",
+  "acteur": "Acteur",
+  "lieu": "Lieu",
+  "date": "Date",
+  "note": "Note",
+  "modifierNote": "Modifier la note",
+  "supprimer": "Supprimer",
+  "annuler": "Annuler",
+  "enregistrer": "Enregistrer",
+  "langue": "Langue de l'application",
+  "serveur": "Serveur",
+  "modeDemo": "Mode démo : données de test, sans serveur",
+  "connexionTitre": "Connexion acteur",
+  "connexionAide": "Réservée aux fabricants, fournisseurs, transporteurs et distributeurs.",
+  "identifiant": "Identifiant",
+  "motDePasse": "Mot de passe",
+  "seConnecter": "Se connecter",
+  "seDeconnecter": "Se déconnecter",
+  "creerProduit": "Créer un produit",
+  "ajouterEtape": "Ajouter une étape",
+  "nomProduit": "Nom du produit",
+  "enregistrerBlockchain": "Enregistrer dans la blockchain",
+  "produitCree": "Produit enregistré. Imprimez ce QR code et collez-le sur le produit.",
+  "etapeAjoutee": "Étape enregistrée dans la blockchain.",
+  "champObligatoire": "Champ obligatoire",
+  "bonjour": "Bonjour {nom}",
+  "@bonjour": {
+    "placeholders": {
+      "nom": {
+        "type": "String"
+      }
+    }
+  },
+  "dateChoisie": "Date : {date}",
+  "@dateChoisie": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "filtreTous": "Tous",
+  "verifiesAujourdhui": "Vérifiés aujourd'hui",
+  "cadreQr": "ALIGNEZ LE QR DANS LE CADRE",
+  "sansCamera": "Sans caméra",
+  "questionsSuggerees": "Questions suggérées",
+  "iaNom": "SecureChain IA · Llama",
+  "mesScansSousTitre": "Passeports produits et notes personnelles",
+  "horsLigne": "Hors ligne",
+  "reglagesSousTitre": "Langue, registre local et accès acteur",
+  "portail": "Portail de la chaîne",
+  "stockage": "Registre et stockage",
+  "scansHorsLigne": "Scans enregistrés",
+  "reseau": "Réseau blockchain",
+  "reseauLocal": "Ethereum local",
+  "reseauDemo": "Mode démo",
+  "accesChaine": "Accès chaîne d'approvisionnement",
+  "connexionSousTitre": "Connectez-vous avec l'un des 4 comptes acteurs pour enregistrer des produits ou des étapes.",
+  "roleActeur": "Rôle de l'acteur",
+  "seConnecterRegistre": "Se connecter au registre",
+  "consommateurs": "Les consommateurs n'ont pas besoin de compte pour scanner ou poser une question.",
+  "acteurSousTitre": "Enregistrez un produit ou ajoutez une étape au registre Ethereum.",
+  "enregistrerQr": "Enregistrer et générer le QR",
+  "ancre": "Ancré",
+  "ancreAide": "Ancré dans le registre Ethereum local",
+  "version": "v1.0 · Android",
+  "nbAnomalies": "{n, plural, =0{0 anomalie} =1{1 anomalie} other{{n} anomalies}}",
+  "@nbAnomalies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nbVerifies": "{n} vérifiés",
+  "@nbVerifies": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "nbEnregistres": "{n} enregistrés",
+  "@nbEnregistres": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "anomalieManquante": "Une étape manque",
+  "anomalieOrdre": "Les étapes ne sont pas dans le bon ordre",
+  "anomalieDate": "Une étape est datée avant la précédente"
+}
