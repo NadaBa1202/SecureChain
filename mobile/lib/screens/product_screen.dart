@@ -121,7 +121,7 @@ class _ProductScreenState extends State<ProductScreen> {
           const SizedBox(height: 18),
           Row(
             children: [
-              const ProductThumb(taille: 64),
+              ProductThumb(code: p.code, taille: 64),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

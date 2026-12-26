@@ -1,4 +1,4 @@
-// Les noms des clés JSON (role, actor, place…) sont ceux du serveur .
+// Les noms des clés JSON (role, actor, place…) sont ceux du serveur de Nada.
 
 // Une étape du parcours, lue dans la blockchain par le serveur.
 class Etape {
@@ -49,7 +49,7 @@ class Produit {
   });
 
   factory Produit.fromJson(Map<String, dynamic> json) {
-    final contact = json['contact'] ?? {};
+    final contact = json['manufacturer_contact'] ?? {};
     return Produit(
       code: json['code'],
       nom: json['name'],

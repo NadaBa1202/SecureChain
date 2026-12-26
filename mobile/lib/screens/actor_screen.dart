@@ -113,20 +113,23 @@ class _CreerProduitFormState extends State<CreerProduitForm> {
 
   Future<void> _creer() async {
     final t = AppLocalizations.of(context)!;
-    if (_code.text.trim().isEmpty || _nom.text.trim().isEmpty) {
+    if (_code.text.trim().isEmpty ||
+        _nom.text.trim().isEmpty ||
+        _origine.text.trim().isEmpty) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(t.champObligatoire)));
       return;
     }
     setState(() => _enCours = true);
     try {
-      await Api.creerProduit(
+      // Le serveur renvoie le code enregistré : c'est lui qui va dans le QR code
+      final code = await Api.creerProduit(
         code: _code.text.trim(),
         nom: _nom.text.trim(),
         origine: _origine.text.trim(),
         date: aujourdhui(),
       );
-      setState(() => _codeCree = _code.text.trim());
+      setState(() => _codeCree = code);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

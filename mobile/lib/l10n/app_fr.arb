@@ -61,7 +61,7 @@
   "modeDemo": "Mode démo : données de test, sans serveur",
   "connexionTitre": "Connexion acteur",
   "connexionAide": "Réservée aux fabricants, fournisseurs, transporteurs et distributeurs.",
-  "email": "Adresse e-mail",
+  "identifiant": "Identifiant",
   "motDePasse": "Mot de passe",
   "seConnecter": "Se connecter",
   "seDeconnecter": "Se déconnecter",

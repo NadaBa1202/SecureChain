@@ -14,14 +14,14 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  // Les 4 comptes créés à l'avance, un par rôle
+  // Les 4 comptes créés à l'avance par Nada : l'identifiant est le rôle
   static const _comptes = [
-    'fabricant@securechain.tn',
-    'fournisseur@securechain.tn',
-    'transporteur@securechain.tn',
-    'distributeur@securechain.tn',
+    'manufacturer',
+    'supplier',
+    'transporter',
+    'distributor',
   ];
-  final _email = TextEditingController(text: _comptes[0]);
+  final _identifiant = TextEditingController(text: _comptes[0]);
   final _motDePasse = TextEditingController();
   int _role = 0;
   bool _cache = true;
@@ -30,7 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   void dispose() {
-    _email.dispose();
+    _identifiant.dispose();
     _motDePasse.dispose();
     super.dispose();
   }
@@ -42,7 +42,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _erreur = null;
     });
     try {
-      await Api.login(_email.text.trim(), _motDePasse.text);
+      await Api.login(_identifiant.text.trim(), _motDePasse.text);
       if (!mounted) return;
       // Remplace l'écran Connexion par l'Espace acteur
       Navigator.pushReplacement(
@@ -94,14 +94,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   choisi: _role,
                   onChoix: (i) => setState(() {
                     _role = i;
-                    _email.text = _comptes[i];
+                    _identifiant.text = _comptes[i];
                   }),
                 ),
                 const SizedBox(height: 16),
                 Champ(
-                  libelle: t.email,
-                  controller: _email,
-                  icone: Icons.alternate_email,
+                  libelle: t.identifiant,
+                  controller: _identifiant,
+                  icone: Icons.person_outline,
                 ),
                 Champ(
                   libelle: t.motDePasse,

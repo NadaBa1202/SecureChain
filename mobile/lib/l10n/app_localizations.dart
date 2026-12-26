@@ -461,11 +461,11 @@ abstract class AppLocalizations {
   /// **'Réservée aux fabricants, fournisseurs, transporteurs et distributeurs.'**
   String get connexionAide;
 
-  /// No description provided for @email.
+  /// No description provided for @identifiant.
   ///
   /// In fr, this message translates to:
-  /// **'Adresse e-mail'**
-  String get email;
+  /// **'Identifiant'**
+  String get identifiant;
 
   /// No description provided for @motDePasse.
   ///

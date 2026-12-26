@@ -200,7 +200,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Réservée aux fabricants, fournisseurs, transporteurs et distributeurs.';
 
   @override
-  String get email => 'Adresse e-mail';
+  String get identifiant => 'Identifiant';
 
   @override
   String get motDePasse => 'Mot de passe';

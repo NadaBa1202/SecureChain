@@ -15,14 +15,15 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-// Les routes et les noms JSON sont ceux du serveur FastAPI (en anglais).
+// Les routes et les noms JSON sont ceux du serveur FastAPI de Nada (en anglais).
 class Api {
-  // true : fausses données, pour avancer sans le serveur.
+  // true : fausses données, pour avancer sans le serveur de Nada.
   // false : le vrai serveur FastAPI.
-  static const bool mock = true;
+  static const bool mock = false;
 
-  // Émulateur Android : 10.0.2.2 = le PC. Vrai téléphone : l'IP du PC.
-  static const String baseUrl = 'http://10.0.2.2:8000';
+  // L'adresse IP du PC sur le Wi-Fi (commande ipconfig) : le téléphone et
+  // l'émulateur la joignent tous les deux. Émulateur seul : 'http://10.0.2.2:8000'.
+  static const String baseUrl = 'http://192.168.100.8:8000';
 
   // Session de l'acteur connecté, gardée en mémoire seulement.
   static String? token;
@@ -40,7 +41,10 @@ class Api {
         .get(Uri.parse('$baseUrl/products/$code'))
         .timeout(const Duration(seconds: 15));
     if (reponse.statusCode == 404) throw ProduitInconnu();
-    return Produit.fromJson(_lire(reponse));
+    final json = _lire(reponse);
+    // Le serveur de Nada répond 200 avec "status": "Unknown" pour un code absent.
+    if (json['status'] == 'Unknown') throw ProduitInconnu();
+    return Produit.fromJson(json);
   }
 
   static Future<String> poserQuestion(
@@ -67,15 +71,16 @@ class Api {
           'parcours du produit $code.';
     }
     final reponse = await http
-        .get(Uri.parse('$baseUrl/products/$code/report?lang=$langue'))
+        .get(Uri.parse('$baseUrl/products/$code/report/text?lang=$langue'))
         .timeout(const Duration(seconds: 90));
     return _lire(reponse)['text'];
   }
 
-  static Future<void> login(String email, String motDePasse) async {
+  // L'identifiant est le nom du rôle : manufacturer, supplier...
+  static Future<void> login(String identifiant, String motDePasse) async {
     if (mock) {
       await Future.delayed(const Duration(milliseconds: 600));
-      final compte = _fauxComptes[email];
+      final compte = _fauxComptes[identifiant];
       if (compte == null || motDePasse != 'demo123') {
         throw ApiException('Identifiants incorrects');
       }
@@ -84,8 +89,8 @@ class Api {
       nom = compte.$2;
       return;
     }
-    final json = await _post('/login', {
-      'email': email,
+    final json = await _post('/auth/login', {
+      'username': identifiant,
       'password': motDePasse,
     });
     token = json['token'];
@@ -93,7 +98,8 @@ class Api {
     nom = json['name'];
   }
 
-  static Future<void> creerProduit({
+  // Renvoie le code enregistré par le serveur (pour dessiner le QR code).
+  static Future<String> creerProduit({
     required String code,
     required String nom,
     required String origine,
@@ -101,14 +107,16 @@ class Api {
   }) async {
     if (mock) {
       await Future.delayed(const Duration(milliseconds: 800));
-      return;
+      return code;
     }
-    await _post('/products', {
+    final json = await _post('/products', {
       'code': code,
       'name': nom,
       'origin': origine,
+      'place': origine, // lieu de la première étape (celle du fabricant)
       'date': date,
     });
+    return json['code'];
   }
 
   static Future<void> ajouterEtape({
@@ -151,15 +159,15 @@ class Api {
     return json;
   }
 
-  // Les 4 comptes de démonstration : email -> (rôle, nom de l'acteur)
+  // Les 4 comptes de démonstration : identifiant -> (rôle, nom de l'acteur)
   static const _fauxComptes = {
-    'fabricant@securechain.tn': ('manufacturer', 'Domaine Sfax'),
-    'fournisseur@securechain.tn': ('supplier', 'Medina Export'),
-    'transporteur@securechain.tn': ('transporter', 'Maghreb Freight'),
-    'distributeur@securechain.tn': ('distributor', 'Tunis Gourmet Market'),
+    'manufacturer': ('manufacturer', 'Domaine Sfax'),
+    'supplier': ('supplier', 'Medina Export'),
+    'transporter': ('transporter', 'Maghreb Freight'),
+    'distributor': ('distributor', 'Tunis Gourmet Market'),
   };
 
-  // Fausses fiches, au même format que le serveur.
+  // Fausses fiches, au même format que le serveur de Nada.
   static final Map<String, Map<String, dynamic>> _fauxProduits = {
     'P1': {
       'code': 'P1',
@@ -168,7 +176,10 @@ class Api {
       'origin': 'Sfax, Tunisie',
       'status': 'Authentic',
       'anomalies': [],
-      'contact': {'phone': '+216 74 000 000', 'website': 'https://example.com'},
+      'manufacturer_contact': {
+        'phone': '+216 74 000 000',
+        'website': 'https://example.com',
+      },
       'steps': [
         {
           'role': 'manufacturer',
@@ -207,7 +218,7 @@ class Api {
         'A step is missing',
         'A step is dated before the previous one',
       ],
-      'contact': {'phone': '+212 5 00 00 00 00', 'website': ''},
+      'manufacturer_contact': {'phone': '+212 5 00 00 00 00', 'website': ''},
       'steps': [
         {
           'role': 'manufacturer',

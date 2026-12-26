@@ -199,7 +199,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'For manufacturers, suppliers, carriers and distributors only.';
 
   @override
-  String get email => 'Email address';
+  String get identifiant => 'Username';
 
   @override
   String get motDePasse => 'Password';

@@ -125,27 +125,30 @@ class _ScanScreenState extends State<ScanScreen> {
                                     ),
                                   ),
                                 ),
-                              ),
-                              // Repère au centre du cadre
-                              IgnorePointer(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    const Icon(
-                                      Icons.qr_code_2,
-                                      size: 48,
-                                      color: AppColors.terracotta,
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Text(
-                                      t.cadreQr,
-                                      style: mono(
-                                        taille: 9,
-                                        couleur: Colors.white70,
+                                // Repère au centre du cadre, dessiné seulement
+                                // quand la caméra filme (jamais sur le message d'erreur)
+                                overlayBuilder: (context, contraintes) =>
+                                    IgnorePointer(
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          const Icon(
+                                            Icons.qr_code_2,
+                                            size: 48,
+                                            color: AppColors.terracotta,
+                                          ),
+                                          const SizedBox(height: 8),
+                                          Text(
+                                            t.cadreQr,
+                                            style: mono(
+                                              taille: 9,
+                                              couleur: Colors.white70,
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                  ],
-                                ),
                               ),
                             ],
                           ),

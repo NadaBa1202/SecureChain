@@ -74,25 +74,37 @@ class RoundIcon extends StatelessWidget {
   }
 }
 
-// Vignette carrée du produit (la maquette y met une photo).
+// Vignette du produit : sa photo si l'application la connaît
+// (assets/produits/<code>.png), sinon l'icône de colis.
 class ProductThumb extends StatelessWidget {
+  final String code;
   final double taille;
-  const ProductThumb({super.key, this.taille = 48});
+  const ProductThumb({super.key, this.code = '', this.taille = 48});
 
   @override
   Widget build(BuildContext context) {
+    final icone = Icon(
+      Icons.inventory_2_outlined,
+      color: AppColors.navy,
+      size: taille * 0.5,
+    );
     return Container(
       width: taille,
       height: taille,
+      // Coupe la photo aux coins arrondis
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColors.tile,
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Icon(
-        Icons.inventory_2_outlined,
-        color: AppColors.navy,
-        size: taille * 0.5,
-      ),
+      child: code.isEmpty
+          ? icone
+          : Image.asset(
+              'assets/produits/$code.png',
+              fit: BoxFit.cover,
+              // Pas de photo pour ce code (P3, P999…) : on garde l'icône
+              errorBuilder: (context, erreur, pile) => icone,
+            ),
     );
   }
 }
@@ -288,7 +300,7 @@ class ScanTile extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10),
         child: Row(
           children: [
-            const ProductThumb(),
+            ProductThumb(code: scan.code),
             const SizedBox(width: 12),
             Expanded(
               child: Column(

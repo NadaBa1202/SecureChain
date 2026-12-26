@@ -190,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const ProductThumb(taille: 104),
+                                      ProductThumb(code: s.code, taille: 104),
                                       const SizedBox(height: 6),
                                       Label(s.code),
                                       Text(

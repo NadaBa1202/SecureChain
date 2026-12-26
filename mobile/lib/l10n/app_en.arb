@@ -61,7 +61,7 @@
   "modeDemo": "Demo mode: test data, no server",
   "connexionTitre": "Actor ledger sign in",
   "connexionAide": "For manufacturers, suppliers, carriers and distributors only.",
-  "email": "Email address",
+  "identifiant": "Username",
   "motDePasse": "Password",
   "seConnecter": "Sign in",
   "seDeconnecter": "Sign out",
