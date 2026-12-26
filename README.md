@@ -4,8 +4,8 @@ Check that a product is authentic by scanning its QR code with an Android phone.
 Each step of the product's journey is stored in a local Ethereum blockchain, the API
 finds the anomalies, and an AI (Llama, through Ollama) answers questions and writes a report.
 
-Développement Mobile project, Dr-Ing. Amina Jarraya, December 2026.
-Team: Wejden Hammami (Flutter app), Nada Ben Abdelhafidh (API and AI), Montaha Mattoussi (blockchain).
+Développement Mobile project, December 2026.
+Team: Wejden Hammami, Nada Ben Abdelhafidh, Montaha Mattoussi.
 
 ## Demo video
 
