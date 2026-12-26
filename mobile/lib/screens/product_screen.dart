@@ -12,7 +12,7 @@ import 'ask_screen.dart';
 import 'report_screen.dart';
 
 class ProductScreen extends StatefulWidget {
-  final String code; // reçu de l'écran précédent, comme un extra d'Intent
+  final String code;
   const ProductScreen({super.key, required this.code});
 
   @override
@@ -74,7 +74,6 @@ class _ProductScreenState extends State<ProductScreen> {
     );
   }
 
-  // Chargement, produit inconnu ou erreur : bandeau + une carte.
   Widget _message(
     AppLocalizations t,
     Widget haut,
@@ -107,7 +106,6 @@ class _ProductScreenState extends State<ProductScreen> {
         children: [
           HeaderBar(
             libelle: 'Code · ${p.code}',
-            // Intent implicite : partager un résumé du produit
             droite: RoundIcon(
               icone: Icons.share_outlined,
               onTap: () => SharePlus.instance.share(
@@ -163,7 +161,6 @@ class _ProductScreenState extends State<ProductScreen> {
                 style: const TextStyle(color: AppColors.grey, fontSize: 13),
               ),
               const SizedBox(height: 10),
-              // Les anomalies, en rouge, seulement s'il y en a
               if (p.anomalies.isNotEmpty)
                 Container(
                   width: double.infinity,
@@ -187,7 +184,6 @@ class _ProductScreenState extends State<ProductScreen> {
                     ],
                   ),
                 ),
-              // Les étapes, dans une carte blanche, séparées par un trait
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
                 decoration: BoxDecoration(
@@ -227,7 +223,6 @@ class _ProductScreenState extends State<ProductScreen> {
                 if (p.site.isNotEmpty)
                   IconButton(
                     tooltip: t.siteWeb,
-                    // Intent implicite : ouvre le navigateur
                     onPressed: () => launchUrl(
                       Uri.parse(p.site),
                       mode: LaunchMode.externalApplication,
@@ -237,7 +232,6 @@ class _ProductScreenState extends State<ProductScreen> {
                 if (p.telephone.isNotEmpty)
                   IconButton(
                     tooltip: t.appeler,
-                    // Intent implicite : ouvre le composeur de numéro
                     onPressed: () =>
                         launchUrl(Uri(scheme: 'tel', path: p.telephone)),
                     icon: Icon(Icons.call, color: couleurTexte(context)),

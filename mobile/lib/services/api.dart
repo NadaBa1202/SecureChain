@@ -7,7 +7,6 @@ import '../models.dart';
 // Levée quand le code n'existe pas dans la blockchain (statut Unknown).
 class ProduitInconnu implements Exception {}
 
-// Levée quand le serveur répond par une erreur.
 class ApiException implements Exception {
   final String message;
   ApiException(this.message);
@@ -15,9 +14,8 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-// Les routes et les noms JSON sont ceux du serveur FastAPI de Nada (en anglais).
 class Api {
-  // true : fausses données, pour avancer sans le serveur de Nada.
+  // true : fausses données, sans serveur.
   // false : le vrai serveur FastAPI.
   static const bool mock = false;
 
@@ -42,7 +40,7 @@ class Api {
         .timeout(const Duration(seconds: 15));
     if (reponse.statusCode == 404) throw ProduitInconnu();
     final json = _lire(reponse);
-    // Le serveur de Nada répond 200 avec "status": "Unknown" pour un code absent.
+    // Le serveur répond 200 avec "status": "Unknown" pour un code absent.
     if (json['status'] == 'Unknown') throw ProduitInconnu();
     return Produit.fromJson(json);
   }
@@ -131,7 +129,6 @@ class Api {
     await _post('/products/$code/steps', {'place': lieu, 'date': date});
   }
 
-  // Envoie un POST en JSON, avec le jeton de l'acteur s'il est connecté.
   static Future<Map<String, dynamic>> _post(
     String chemin,
     Map<String, dynamic> corps, {
@@ -150,7 +147,6 @@ class Api {
     return _lire(reponse);
   }
 
-  // Décode la réponse, ou lève une erreur avec le message de FastAPI.
   static Map<String, dynamic> _lire(http.Response reponse) {
     final json = jsonDecode(utf8.decode(reponse.bodyBytes));
     if (reponse.statusCode >= 400) {
@@ -167,7 +163,7 @@ class Api {
     'distributor': ('distributor', 'Tunis Gourmet Market'),
   };
 
-  // Fausses fiches, au même format que le serveur de Nada.
+  // Fausses fiches, au même format que le serveur.
   static final Map<String, Map<String, dynamic>> _fauxProduits = {
     'P1': {
       'code': 'P1',

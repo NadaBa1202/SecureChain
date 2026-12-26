@@ -48,7 +48,6 @@ class SettingsScreen extends StatelessWidget {
             ],
           ),
         ),
-        // Clair ou sombre, retenu comme la langue (SharedPreferences)
         SectionCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,7 +105,6 @@ class SettingsScreen extends StatelessWidget {
               Row(
                 children: [
                   Expanded(child: Text(t.scansHorsLigne)),
-                  // Nombre de lignes dans la table SQLite
                   FutureBuilder<List<Scan>>(
                     future: ScanDb.tous(),
                     builder: (context, s) =>

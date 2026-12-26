@@ -46,7 +46,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () => scannerEtOuvrir(context),
               ),
               const SizedBox(width: 8),
-              // Petite carte avec le jour et le mois
               Container(
                 width: 44,
                 height: 44,
@@ -83,7 +82,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       children: [
-        // Se reconstruit à chaque changement de la base SQLite
         ValueListenableBuilder(
           valueListenable: ScanDb.changements,
           builder: (context, _, _) => FutureBuilder<List<Scan>>(
@@ -117,7 +115,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           ],
                         ),
                         const SizedBox(height: 10),
-                        // Les filtres : Tous, Authentique, Suspect, Inconnu
                         Wrap(
                           spacing: 4,
                           runSpacing: 4,
@@ -173,7 +170,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
                       child: Row(children: [Label(t.verifiesAujourdhui)]),
                     ),
-                    // Liste horizontale des produits authentiques
                     SizedBox(
                       height: 150,
                       child: ListView(

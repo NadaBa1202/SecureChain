@@ -6,7 +6,6 @@ import '../l10n/app_localizations.dart';
 import '../models.dart';
 import '../theme.dart';
 
-// Tampon Authentique / Suspect / Inconnu, légèrement incliné comme un cachet.
 class StatusBadge extends StatelessWidget {
   final String statut;
   final bool incline;
@@ -31,12 +30,10 @@ class StatusBadge extends StatelessWidget {
       ),
       child: Text(texte.toUpperCase(), style: mono(couleur: couleur)),
     );
-    // Transform.rotate tourne le widget (en radians) : -0.06 ≈ -3,5°
     return incline ? Transform.rotate(angle: -0.06, child: badge) : badge;
   }
 }
 
-// Petit libellé en majuscules, comme « CODE DU PRODUIT ».
 class Label extends StatelessWidget {
   final String texte;
   final Color couleur;
@@ -48,7 +45,6 @@ class Label extends StatelessWidget {
   }
 }
 
-// Bouton rond sombre des bandeaux (retour, partager, déconnexion…).
 class RoundIcon extends StatelessWidget {
   final IconData icone;
   final VoidCallback onTap;
@@ -91,7 +87,6 @@ class ProductThumb extends StatelessWidget {
     return Container(
       width: taille,
       height: taille,
-      // Coupe la photo aux coins arrondis
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: AppColors.tile,
@@ -102,14 +97,12 @@ class ProductThumb extends StatelessWidget {
           : Image.asset(
               'assets/produits/$code.png',
               fit: BoxFit.cover,
-              // Pas de photo pour ce code (P3, P999…) : on garde l'icône
               errorBuilder: (context, erreur, pile) => icone,
             ),
     );
   }
 }
 
-// Carte crème aux coins arrondis, utilisée sur tous les écrans.
 class SectionCard extends StatelessWidget {
   final Widget child;
   const SectionCard({super.key, required this.child});
@@ -121,7 +114,7 @@ class SectionCard extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: couleurCarte(context), // crème, ou foncé en mode sombre
+        color: couleurCarte(context),
         borderRadius: BorderRadius.circular(18),
         boxShadow: const [
           BoxShadow(
@@ -136,8 +129,6 @@ class SectionCard extends StatelessWidget {
   }
 }
 
-// Page type de la maquette : un bandeau bleu nuit, puis des cartes
-// qui remontent sur le bandeau.
 class HeaderPage extends StatelessWidget {
   final Widget header;
   final List<Widget> children;
@@ -146,7 +137,6 @@ class HeaderPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final haut = MediaQuery.of(context).padding.top;
-    // Icônes claires dans la barre d'état, au-dessus du bleu nuit
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: ListView(
@@ -157,7 +147,6 @@ class HeaderPage extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(16, haut + 8, 16, 56),
             child: header,
           ),
-          // Transform.translate décale les cartes de 36 pixels vers le haut
           Transform.translate(
             offset: const Offset(0, -36),
             child: Column(children: children),
@@ -168,7 +157,6 @@ class HeaderPage extends StatelessWidget {
   }
 }
 
-// Ligne du haut d'un bandeau : bouton rond, libellé centré, bouton rond.
 class HeaderBar extends StatelessWidget {
   final String libelle;
   final Widget? droite;
@@ -219,7 +207,7 @@ String libelleStatut(AppLocalizations t, String statut) {
   };
 }
 
-// Les 3 messages d'anomalie du serveur (anomaly_rules.py de Nada).
+// Les 3 messages d'anomalie du serveur (anomaly_rules.py).
 String libelleAnomalie(AppLocalizations t, String anomalie) {
   return switch (anomalie) {
     'A step is missing' => t.anomalieManquante,
@@ -237,7 +225,6 @@ String dateCourte(BuildContext context, String date) {
   return DateFormat('d MMM', langue).format(d).toUpperCase();
 }
 
-// Une étape du registre : point, « 1. FABRICANT », acteur, lieu, date.
 class StepTile extends StatelessWidget {
   final Etape etape;
   final int numero;
@@ -286,7 +273,6 @@ class StepTile extends StatelessWidget {
   }
 }
 
-// Une ligne de scan : vignette, date et code, nom, tampon incliné.
 class ScanTile extends StatelessWidget {
   final Scan scan;
   final VoidCallback onTap;
@@ -323,7 +309,6 @@ class ScanTile extends StatelessWidget {
   }
 }
 
-// Choix en blocs : le bloc choisi est bleu nuit, les autres crème.
 class Choix extends StatelessWidget {
   final List<String> options;
   final int choisi;
@@ -378,7 +363,6 @@ class Choix extends StatelessWidget {
   }
 }
 
-// Champ de formulaire avec son petit libellé au-dessus.
 class Champ extends StatelessWidget {
   final String libelle;
   final TextEditingController controller;
@@ -417,7 +401,6 @@ class Champ extends StatelessWidget {
   }
 }
 
-// Bord ondulé du haut (barre du bas, feuille de saisie manuelle).
 class VagueHaut extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
@@ -437,7 +420,6 @@ class VagueHaut extends CustomClipper<Path> {
   bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
 
-// Cadre en pointillés du scanner.
 class CadrePointille extends CustomPainter {
   final Color couleur;
   CadrePointille(this.couleur);
@@ -464,7 +446,6 @@ class CadrePointille extends CustomPainter {
   bool shouldRepaint(covariant CadrePointille oldDelegate) => false;
 }
 
-// Barre de navigation du bas, crème, avec son bord ondulé.
 class BarreDuBas extends StatelessWidget {
   final int actif;
   final ValueChanged<int> onTap;

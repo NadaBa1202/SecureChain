@@ -10,7 +10,6 @@ import 'product_screen.dart';
 class ScansScreen extends StatelessWidget {
   const ScansScreen({super.key});
 
-  // Boîte de dialogue pour modifier la note (UPDATE dans SQLite).
   Future<void> _modifierNote(BuildContext context, Scan scan) async {
     final t = AppLocalizations.of(context)!;
     final champ = TextEditingController(text: scan.note);
@@ -40,7 +39,7 @@ class ScansScreen extends StatelessWidget {
     return ValueListenableBuilder(
       valueListenable: ScanDb.changements,
       builder: (context, _, _) => FutureBuilder<List<Scan>>(
-        future: ScanDb.tous(), // SELECT
+        future: ScanDb.tous(),
         builder: (context, snapshot) {
           final scans = snapshot.data ?? [];
           return HeaderPage(

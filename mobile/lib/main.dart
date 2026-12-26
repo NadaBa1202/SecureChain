@@ -12,12 +12,10 @@ import 'widgets/common.dart';
 // La langue choisie. Quand elle change, toute l'application se redessine.
 final langue = ValueNotifier<Locale>(const Locale('fr'));
 
-// Le mode choisi : false = clair, true = sombre.
 final modeSombre = ValueNotifier<bool>(false);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Relit la langue enregistrée (SharedPreferences, chapitre 5)
   final prefs = await SharedPreferences.getInstance();
   langue.value = Locale(prefs.getString('langue') ?? 'fr');
   modeSombre.value = prefs.getBool('sombre') ?? false;
@@ -59,7 +57,6 @@ class SecureChainApp extends StatelessWidget {
   }
 }
 
-// L'écran principal avec la barre de navigation du bas.
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
 

@@ -6,7 +6,6 @@ import '../services/api.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
-// Un message de la conversation.
 class Message {
   final bool moi; // true = question de l'utilisateur, false = réponse de l'IA
   final String texte;
@@ -158,7 +157,6 @@ class _AskScreenState extends State<AskScreen> {
     );
   }
 
-  // Bulle bleu nuit à droite (toi), bulle crème à gauche (l'IA).
   Widget _bulle(AppLocalizations t, Message m) {
     return Align(
       alignment: m.moi ? Alignment.centerRight : Alignment.centerLeft,

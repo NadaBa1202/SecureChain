@@ -7,7 +7,6 @@ import '../theme.dart';
 import '../widgets/common.dart';
 import 'product_screen.dart';
 
-// Ouvre l'écran Scan, attend le code, puis ouvre la fiche du produit.
 Future<void> scannerEtOuvrir(BuildContext context) async {
   final code = await Navigator.push<String>(
     context,
@@ -35,19 +34,16 @@ class _ScanScreenState extends State<ScanScreen> {
   @override
   void initState() {
     super.initState();
-    // Entrée dans l'écran : on prépare la caméra (onCreate / onResume)
     _camera = MobileScannerController();
   }
 
   @override
   void dispose() {
-    // Sortie de l'écran : on libère la caméra (onPause / onDestroy)
     _camera.dispose();
     _saisie.dispose();
     super.dispose();
   }
 
-  // Renvoie le code à l'écran précédent, comme setResult + finish()
   void _renvoyer(String code) {
     if (_termine || code.trim().isEmpty) return;
     _termine = true;
@@ -83,7 +79,6 @@ class _ScanScreenState extends State<ScanScreen> {
                           style: titre(taille: 22),
                         ),
                       ),
-                      // Lampe de poche du téléphone
                       RoundIcon(
                         icone: Icons.flashlight_on_outlined,
                         onTap: () => _camera.toggleTorch(),
@@ -167,7 +162,6 @@ class _ScanScreenState extends State<ScanScreen> {
                 ),
               ],
             ),
-            // Feuille crème du bas, avec son bord ondulé
             SliverFillRemaining(
               hasScrollBody: false,
               child: ClipPath(

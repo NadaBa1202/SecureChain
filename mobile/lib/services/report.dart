@@ -22,7 +22,6 @@ String pdf(String texte) {
       .replaceAll(RegExp(r'[^\u0000-\u00FF]'), '');
 }
 
-// Crée le PDF du rapport et l'enregistre dans les fichiers de l'application.
 Future<File> creerPdf(Produit p, String texte, AppLocalizations t) async {
   final doc = pw.Document();
   doc.addPage(

@@ -14,7 +14,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  // Les 4 comptes créés à l'avance par Nada : l'identifiant est le rôle
+  // Les 4 comptes du serveur : l'identifiant est le rôle
   static const _comptes = [
     'manufacturer',
     'supplier',
@@ -44,7 +44,6 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await Api.login(_identifiant.text.trim(), _motDePasse.text);
       if (!mounted) return;
-      // Remplace l'écran Connexion par l'Espace acteur
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const ActorScreen()),
@@ -83,7 +82,6 @@ class _LoginScreenState extends State<LoginScreen> {
               children: [
                 Label(t.roleActeur),
                 const SizedBox(height: 8),
-                // Choisir un rôle remplit l'identifiant du compte
                 Choix(
                   options: [
                     t.roleFabricant,
@@ -108,7 +106,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _motDePasse,
                   icone: Icons.lock_outline,
                   cache: _cache,
-                  // L'œil affiche ou cache le mot de passe
                   suffixe: IconButton(
                     icon: Icon(
                       _cache ? Icons.visibility : Icons.visibility_off,

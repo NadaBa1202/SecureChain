@@ -70,6 +70,10 @@ cd backend
 ..\venv\Scripts\python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --env-file .env
 ```
 
+The blockchain is erased when terminal 1 stops. After restarting it, delete the folder
+`blockchain\ignition\deployments\chain-31337`, then run terminal 2 again: otherwise Hardhat
+thinks the contract is still deployed and `seed.py` fails.
+
 **The app:** put the computer's IP address (`ipconfig`) in `mobile/lib/services/api.dart`,
 then install it on the phone as explained in [mobile/README.md](mobile/README.md).
 

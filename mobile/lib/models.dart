@@ -1,6 +1,5 @@
-// Les noms des clés JSON (role, actor, place…) sont ceux du serveur de Nada.
+// Les noms des clés JSON (role, actor, place…) sont ceux du serveur.
 
-// Une étape du parcours, lue dans la blockchain par le serveur.
 class Etape {
   final String role; // manufacturer, supplier, transporter ou distributor
   final String acteur;
@@ -64,7 +63,6 @@ class Produit {
   }
 }
 
-// Une ligne de la table SQLite "scans" (écran Mes scans).
 class Scan {
   final int? id;
   final String code;

@@ -100,7 +100,7 @@ class _CreerProduitFormState extends State<CreerProduitForm> {
   final _code = TextEditingController();
   final _nom = TextEditingController();
   final _origine = TextEditingController();
-  String? _codeCree; // affiche le QR code une fois le produit créé
+  String? _codeCree;
   bool _enCours = false;
 
   @override
@@ -149,7 +149,6 @@ class _CreerProduitFormState extends State<CreerProduitForm> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Champ(libelle: t.nomProduit, controller: _nom),
-        // Origine et code côte à côte, comme dans la maquette
         Row(
           children: [
             Expanded(

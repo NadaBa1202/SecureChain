@@ -4,7 +4,6 @@ import 'package:sqflite/sqflite.dart';
 
 import '../models.dart';
 
-// La base SQLite du téléphone : l'historique des scans.
 class ScanDb {
   static Database? _db;
 

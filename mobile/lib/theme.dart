@@ -1,7 +1,6 @@
 import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
-// Les couleurs de la maquette Figma.
 class AppColors {
   static const navy = Color(0xFF1A2633); // bandeaux du haut
   static const cream = Color(0xFFF3EDE0); // cartes
@@ -22,7 +21,6 @@ class AppColors {
   static const ligneSombre = Color(0xFF34434F); // séparateurs
 }
 
-// Le thème appliqué à toute l'application : clair, ou sombre si sombre = true.
 ThemeData buildTheme({bool sombre = false}) {
   final base = ThemeData(
     colorScheme: ColorScheme.fromSeed(
@@ -60,37 +58,30 @@ ThemeData buildTheme({bool sombre = false}) {
   );
 }
 
-// Les couleurs qui changent avec le mode. Theme.of(context) donne le thème actuel.
 bool estSombre(BuildContext context) {
   return Theme.of(context).brightness == Brightness.dark;
 }
 
-// Fond des cartes : crème le jour, ardoise foncé la nuit.
 Color couleurCarte(BuildContext context) {
   return estSombre(context) ? AppColors.carteSombre : AppColors.cream;
 }
 
-// Fond des blocs posés sur une carte : blanc le jour.
 Color couleurBloc(BuildContext context) {
   return estSombre(context) ? AppColors.blocSombre : Colors.white;
 }
 
-// Texte principal sur une carte : bleu nuit le jour, crème la nuit.
 Color couleurTexte(BuildContext context) {
   return estSombre(context) ? AppColors.cream : AppColors.navy;
 }
 
-// Traits de séparation : beige clair le jour, ardoise la nuit.
 Color couleurLigne(BuildContext context) {
   return estSombre(context) ? AppColors.ligneSombre : AppColors.line;
 }
 
-// Élément choisi (bloc, filtre) : bleu nuit le jour, terracotta la nuit.
 Color couleurChoisie(BuildContext context) {
   return estSombre(context) ? AppColors.terracotta : AppColors.navy;
 }
 
-// Les grands titres à empattements de la maquette.
 TextStyle titre({double taille = 30, Color couleur = Colors.white}) {
   return GoogleFonts.cormorantGaramond(
     fontSize: taille,
@@ -100,7 +91,6 @@ TextStyle titre({double taille = 30, Color couleur = Colors.white}) {
   );
 }
 
-// Les petits libellés en majuscules de la maquette (police à chasse fixe).
 TextStyle mono({double taille = 11, Color couleur = AppColors.grey}) {
   return GoogleFonts.jetBrainsMono(
     fontSize: taille,

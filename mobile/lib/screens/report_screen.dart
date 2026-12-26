@@ -28,7 +28,6 @@ class _ReportScreenState extends State<ReportScreen> {
     _rapport ??= _generer();
   }
 
-  // Demande le texte au serveur, puis crée le PDF sur le téléphone.
   Future<(String, File)> _generer() async {
     final t = AppLocalizations.of(context)!;
     final langue = Localizations.localeOf(context).languageCode;
@@ -109,7 +108,6 @@ class _ReportScreenState extends State<ReportScreen> {
                         backgroundColor: AppColors.terracotta,
                         minimumSize: const Size.fromHeight(50),
                       ),
-                      // Intent implicite : ACTION_SEND avec le fichier PDF
                       onPressed: () => SharePlus.instance.share(
                         ShareParams(
                           files: [XFile(fichier.path)],
